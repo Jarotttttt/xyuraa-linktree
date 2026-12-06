@@ -36,7 +36,6 @@ URL memakai hash: `/#skills`, `/#projects`, `/#contact` — tombol Back/Forward 
 - `src/utils/pixelSprites.ts` — bank sprite + `scaledSprite()` (penskalaan sharp-bilinear agar tetap tajam di semua layar).
 - `src/components/CyberCity/scene.ts` — jalur mobil, hover-craft, titik neon, hujan & kabut.
 - `src/assets/images/cityscape-clean.webp` — latar yang sudah dibersihkan dari objek statis (di-bake sekali).
-  Cara membuat ulang: `scripts/bake-backdrop/`.
 
 ## SEO
 
