@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "MatrixSans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/MatrixSans-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "MatrixSans Raster";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/MatrixSansRaster-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "MatrixSans Video";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/MatrixSansVideo-Regular.woff2") format("woff2");
+}
+
+@layer base {
+  :root {
+    --font-display: "MatrixSans Raster", "MatrixSans", ui-monospace, monospace;
+    --font-video: "MatrixSans Video", "MatrixSans", ui-monospace, monospace;
+    --font-body: "MatrixSans", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-mono: "MatrixSans", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --bg-obsidian: #06070d;
+    --surface-glass: rgba(8, 11, 22, 0.76);
+    --surface-glass-strong: rgba(7, 9, 18, 0.92);
+    --border-hairline: rgba(255, 255, 255, 0.16);
+    --accent-cyan: #00f0ff;
+    --accent-magenta: #ff2a85;
+    --accent-purple: #9d4edd;
+  }
+
+  html {
+    font-family: var(--font-body);
+    background-color: var(--bg-obsidian);
+    color: #f1f5f9;
+    letter-spacing: 0.015em;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+
+  h3, h4, .font-video {
+    font-family: var(--font-video);
+  }
+
+  code, pre, kbd, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Pixel-sharp cyberpunk glassmorphism panels */
+.cyber-glass {
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.92);
+}
+
+.high-contrast-mode .cyber-glass {
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Custom pixel-aligned dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #06070d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.55);
+}
