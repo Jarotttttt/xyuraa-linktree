@@ -60,15 +60,46 @@ export function buildHorizontalTrain(cars = 4, carW = 48): Pix {
   return p;
 }
 
-/** Kereta di rel miring: tampak samping yang digeser (shear) mengikuti kemiringan rel. */
-export function buildDiagonalTrain(slope = 0.78): Pix {
-  const side = new Pix(3 * 40 + 6 + 2, 26);
-  for (let i = 0; i < 3; i++) {
-    const car = trainCar({ w: 40, accent: i === 2 ? '#00f0ff' : '#ff2a85', head: i === 2, tail: i === 0 });
-    side.blit(car, 1 + i * 43, 1);
-    if (i < 2) side.rect(1 + i * 43 + 40, 8, 3, 8, '#0a1226');
+/** Kereta di rel miring: gerbong side-view disusun bertingkat mengikuti turunan rel (tanpa shear agar tidak gepeng). */
+export function buildDiagonalTrain(): Pix {
+  const cars = 3;
+  const carW = 40;
+  const carH = 26;
+  const stepX = 34; // overlap horizontal agar menyatu di rel miring
+  const stepY = 10; // turun per gerbong mengikuti kemiringan rel
+  const totalW = (cars - 1) * stepX + carW + 4;
+  const totalH = (cars - 1) * stepY + carH + 6;
+  const p = new Pix(totalW, totalH);
+
+  for (let i = 0; i < cars; i++) {
+    const car = trainCar({
+      w: carW,
+      accent: i === cars - 1 ? '#00f0ff' : '#ff2a85',
+      head: i === cars - 1,
+      tail: i === 0,
+    });
+    const ox = 2 + i * stepX;
+    const oy = 2 + i * stepY;
+    p.blit(car, ox, oy);
+    // sambungan antar gerbong
+    if (i < cars - 1) {
+      p.rect(ox + carW - 2, oy + 9, 6, 7, '#0a1226');
+      p.hline(ox + carW - 1, oy + 10, 4, '#24304f');
+    }
   }
-  const sheared = side.stretch(1, 1.35).shearY(slope);
-  sheared.outline(OUT);
-  return sheared;
+
+  // tiang/bogie kecil agar terasa menempel ke rel miring
+  for (let i = 0; i < cars; i++) {
+    const bx = 2 + i * stepX + 16;
+    const by = 2 + i * stepY + 21;
+    p.rect(bx, by, 8, 3, '#0a0d16');
+    p.hline(bx + 1, by, 6, '#475569');
+  }
+
+  p.outline(OUT);
+  // lampu depan di gerbong paling depan (kanan-bawah)
+  const headX = 2 + (cars - 1) * stepX + carW - 3;
+  const headY = 2 + (cars - 1) * stepY + 13;
+  p.glow(headX, headY, 5, '#ffffff', 0.35);
+  return p;
 }

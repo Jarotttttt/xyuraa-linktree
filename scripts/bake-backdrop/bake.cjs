@@ -11,7 +11,12 @@ const fs = require('fs');
   const browser = await chromium.launch();
   const page = await browser.newPage();
   const source = fs.readFileSync('source.webp').toString('base64');
-  const code = fs.readFileSync('buildCleanBackdrop.js', 'utf8').replace('export function', 'function');
+  const code = fs
+    .readFileSync('buildCleanBackdrop.js', 'utf8')
+    .replace(/^"use strict";\s*/m, '')
+    .replace(/Object\.defineProperty\(exports,[\s\S]*?\);\s*/m, '')
+    .replace(/exports\.buildCleanBackdrop\s*=\s*buildCleanBackdrop;\s*/m, '')
+    .replace('export function', 'function');
   await page.setContent('<body></body>');
   const png = await page.evaluate(
     async ({ source, code }) => {

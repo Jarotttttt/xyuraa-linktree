@@ -256,6 +256,16 @@ export function CyberCityCanvas({ highContrast }: CyberCityCanvasProps) {
         { u0: 0.610, u1: 0.748, dir: -1 },
       ];
 
+      // Clip mobil ke area jalan agar tidak "tembus" ke bangunan/tepi.
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(toX(0.548), toY(0.568));
+      ctx.lineTo(toX(0.646), toY(0.568));
+      ctx.lineTo(toX(0.835), toY(1.02));
+      ctx.lineTo(toX(0.455), toY(1.02));
+      ctx.closePath();
+      ctx.clip();
+
       for (const car of cars) {
         const lane = laneDefs[car.lane];
         car.t += lane.dir * car.speed * dt * motionScale;
@@ -317,6 +327,7 @@ export function CyberCityCanvas({ highContrast }: CyberCityCanvasProps) {
 
         drawSpriteAnchored(sprite, sx, sy, targetH, 'bottomCenter');
       }
+      ctx.restore();
 
       for (const cc of crossCars) {
         cc.u += cc.dir * cc.speed * dt * motionScale;
